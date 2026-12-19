@@ -1,0 +1,52 @@
+{
+  "en": [
+    "Compare the same procurement scope",
+    "Fictional example. This reference does not qualify suppliers, approve a purchase, or place an order.",
+    "A field kit requires two mounts and a compatible power adapter. Both quotes list two mounts.",
+    "Quote A documents a compatible power adapter as included. Quote B does not say whether the adapter is included.",
+    "Record Quote B as “inclusion not documented”, not “excluded”. Ask for the exact adapter and written confirmation of whether it is included before comparing the offers. Route the documented scope to the purchaser for approval.",
+    "Back to the app directory",
+    "Existing product overview in English",
+    "Languages"
+  ],
+  "pt-br": [
+    "Compare propostas com o mesmo escopo",
+    "Exemplo fictício. Este material não qualifica fornecedores, não aprova compras e não emite pedidos.",
+    "Um kit de campo exige dois suportes e um adaptador de alimentação compatível. As duas propostas incluem os dois suportes.",
+    "A proposta A documenta que inclui um adaptador de alimentação compatível. A proposta B não informa se inclui o adaptador.",
+    "Registre a proposta B como “inclusão não documentada”, não como “excluído”. Peça a identificação exata do adaptador e a confirmação por escrito de que está ou não incluído antes de comparar as propostas. Encaminhe o escopo documentado ao responsável pela aprovação da compra.",
+    "Voltar ao diretório de apps",
+    "Apresentação original em inglês",
+    "Idiomas"
+  ],
+  "es": [
+    "Compara ofertas con el mismo alcance",
+    "Ejemplo ficticio. Esta referencia no califica proveedores, no aprueba compras ni emite pedidos.",
+    "Un kit de campo requiere dos soportes y un adaptador de alimentación compatible. Ambas ofertas incluyen los dos soportes.",
+    "La oferta A documenta que incluye un adaptador de alimentación compatible. La oferta B no indica si lo incluye.",
+    "Registra la oferta B como «inclusión no documentada», no como «excluido». Pide la referencia exacta del adaptador y la confirmación por escrito de si está incluido antes de comparar las ofertas. Envía el alcance documentado a la persona responsable de aprobar la compra.",
+    "Volver al directorio de aplicaciones",
+    "Presentación original en inglés",
+    "Idiomas"
+  ],
+  "fr": [
+    "Comparez des offres à périmètre identique",
+    "Exemple fictif. Cette référence ne qualifie pas les fournisseurs, ne valide aucun achat et ne passe aucune commande.",
+    "Un kit d’intervention nécessite deux supports et un adaptateur secteur compatible. Les deux offres comprennent les deux supports.",
+    "L’offre A confirme qu’un adaptateur secteur compatible est inclus. L’offre B ne précise pas si l’adaptateur est inclus.",
+    "Notez « inclusion non documentée » pour l’offre B, et non « exclu ». Avant de comparer les offres, demandez la référence exacte de l’adaptateur et une confirmation écrite de son inclusion ou non. Transmettez le périmètre documenté à la personne chargée d’approuver l’achat.",
+    "Revenir à l’annuaire des applications",
+    "Présentation d’origine en anglais",
+    "Langues"
+  ],
+  "de": [
+    "Angebote mit demselben Leistungsumfang vergleichen",
+    "Fiktives Beispiel. Diese Referenz qualifiziert keine Lieferanten, genehmigt keinen Einkauf und löst keine Bestellung aus.",
+    "Ein Einsatzkit benötigt zwei Halterungen und ein kompatibles Netzteil. Beide Angebote enthalten die zwei Halterungen.",
+    "Angebot A weist ein kompatibles Netzteil als enthalten aus. Angebot B macht keine Angabe zum Netzteil.",
+    "Vermerken Sie für Angebot B „nicht dokumentiert, ob enthalten“ statt „ausgeschlossen“. Fragen Sie vor dem Vergleich nach der genauen Bezeichnung des Netzteils und einer schriftlichen Bestätigung, ob es enthalten ist. Leiten Sie den dokumentierten Umfang zur Einkaufsfreigabe an die zuständige Person weiter.",
+    "Zurück zum App-Verzeichnis",
+    "Ursprüngliche Produktübersicht auf Englisch",
+    "Sprachen"
+  ]
+}
