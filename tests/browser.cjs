@@ -40,6 +40,12 @@ async function main(){
     assert.equal(await page.locator('#directory-return').getAttribute('hreflang'),lang);
     await page.keyboard.press('Tab');
     await page.locator('#directory-return:focus').waitFor();
+    const qualification=page.locator('#supplier-qualification');
+    assert.equal(await qualification.getAttribute('href'),'https://ziontechgroup.com/vendor-onboarding-copilot/'+file+'#onboarding-example');
+    assert.equal(await qualification.getAttribute('hreflang'),lang);
+    assert.ok((await qualification.innerText()).trim());
+    await page.keyboard.press('Tab');
+    await page.locator('#supplier-qualification:focus').waitFor();
     await page.keyboard.press('Tab');
     await page.locator('#original-overview summary:focus').waitFor();
     await page.keyboard.press('Space');
@@ -49,7 +55,7 @@ async function main(){
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth),true);
     assert.deepEqual(traffic,[site+file]);
     await page.close();
-    console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale and directory paths, 9 legacy hrefs, no interaction requests');
+    console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale, directory and supplier qualification paths, 9 legacy hrefs, no interaction requests');
    }
   }
  }finally{await browser.close();server.close();}

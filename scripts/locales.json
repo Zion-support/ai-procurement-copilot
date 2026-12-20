@@ -7,7 +7,9 @@
     "Record Quote B as “inclusion not documented”, not “excluded”. Ask for the exact adapter and written confirmation of whether it is included before comparing the offers. Route the documented scope to the purchaser for approval.",
     "Back to the app directory",
     "Existing product overview in English",
-    "Languages"
+    "Languages",
+    "A comparable scope does not establish supplier qualification.",
+    "See why coverage confirmation does not qualify a supplier"
   ],
   "pt-br": [
     "Compare propostas com o mesmo escopo",
@@ -17,7 +19,9 @@
     "Registre a proposta B como “inclusão não documentada”, não como “excluído”. Peça a identificação exata do adaptador e a confirmação por escrito de que está ou não incluído antes de comparar as propostas. Encaminhe o escopo documentado ao responsável pela aprovação da compra.",
     "Voltar ao diretório de apps",
     "Apresentação original em inglês",
-    "Idiomas"
+    "Idiomas",
+    "Um escopo comparável não comprova a qualificação do fornecedor.",
+    "Veja por que confirmar a cobertura não qualifica o fornecedor"
   ],
   "es": [
     "Compara ofertas con el mismo alcance",
@@ -27,7 +31,9 @@
     "Registra la oferta B como «inclusión no documentada», no como «excluido». Pide la referencia exacta del adaptador y la confirmación por escrito de si está incluido antes de comparar las ofertas. Envía el alcance documentado a la persona responsable de aprobar la compra.",
     "Volver al directorio de aplicaciones",
     "Presentación original en inglés",
-    "Idiomas"
+    "Idiomas",
+    "Un alcance comparable no demuestra la cualificación del proveedor.",
+    "Consulta por qué confirmar la cobertura no cualifica al proveedor"
   ],
   "fr": [
     "Comparez des offres à périmètre identique",
@@ -37,7 +43,9 @@
     "Notez « inclusion non documentée » pour l’offre B, et non « exclu ». Avant de comparer les offres, demandez la référence exacte de l’adaptateur et une confirmation écrite de son inclusion ou non. Transmettez le périmètre documenté à la personne chargée d’approuver l’achat.",
     "Revenir à l’annuaire des applications",
     "Présentation d’origine en anglais",
-    "Langues"
+    "Langues",
+    "Un périmètre comparable ne prouve pas la qualification du fournisseur.",
+    "Voyez pourquoi confirmer la couverture ne qualifie pas le fournisseur"
   ],
   "de": [
     "Angebote mit demselben Leistungsumfang vergleichen",
@@ -47,6 +55,8 @@
     "Vermerken Sie für Angebot B „nicht dokumentiert, ob enthalten“ statt „ausgeschlossen“. Fragen Sie vor dem Vergleich nach der genauen Bezeichnung des Netzteils und einer schriftlichen Bestätigung, ob es enthalten ist. Leiten Sie den dokumentierten Umfang zur Einkaufsfreigabe an die zuständige Person weiter.",
     "Zurück zum App-Verzeichnis",
     "Ursprüngliche Produktübersicht auf Englisch",
-    "Sprachen"
+    "Sprachen",
+    "Ein vergleichbarer Leistungsumfang belegt keine Lieferantenqualifikation.",
+    "Lesen Sie, warum ein bestätigtes Einsatzgebiet den Lieferanten nicht qualifiziert"
   ]
 }
