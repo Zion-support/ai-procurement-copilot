@@ -5,12 +5,13 @@ const text=JSON.parse(read('scripts/locales.json'));
 const legacy=read('scripts/original-overview.html').trim();
 const css=read('scripts/style.css').trim();
 const base='https://ziontechgroup.com/ai-procurement-copilot/';
+const onboardingBase='https://ziontechgroup.com/vendor-onboarding-copilot/';
 const names={en:'English','pt-br':'Português (Brasil)',es:'Español',fr:'Français',de:'Deutsch'};
 const lang=k=>k==='pt-br'?'pt-BR':k;
 const filename=k=>k==='en'?'index.html':`index-${k}.html`;
 const route=k=>k==='en'?'':filename(k);
 for(const [k,arr] of Object.entries(text)){
- const [title,intro,need,quotes,status,back,overview,picker]=arr;
+ const [title,intro,need,quotes,status,back,overview,picker,qualify,related]=arr;
  const html=`<!doctype html>
 <html lang="${lang(k)}">
 <head>
@@ -33,6 +34,7 @@ ${Object.keys(names).map(l=>`<link rel="alternate" hreflang="${lang(l)}" href="$
 <p class="example-note">${intro}</p>
 <ol><li>${need}</li><li>${quotes}</li><li>${status}</li></ol>
 <p><a id="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-${k==='pt-br'?'pt':k}.html" hreflang="${lang(k)}">${back}</a></p>
+<p>${qualify} <a id="supplier-qualification" href="${onboardingBase+route(k)}#onboarding-example" hreflang="${lang(k)}">${related}</a>.</p>
 </section>
 <details id="original-overview"${k==='en'?' open':''}><summary>${overview}</summary>
 <div lang="en">${legacy}</div>
