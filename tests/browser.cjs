@@ -6,6 +6,19 @@ const showcaseURL=(lang,dir)=>'https://ziontechgroup.com'+(lang==='en'?'':'/'+di
 const langs=[['en','en',''],['pt-BR','pt','index-pt-br.html'],['es','es','index-es.html'],['fr','fr','index-fr.html'],['de','de','index-de.html']];
 const publicBase='https://ziontechgroup.com/ai-procurement-copilot/';
 const legacyLinks=['https://ziontechgroup.com/ai-procurement-copilot/','https://github.com/Zion-support/ai-procurement-copilot','https://ziontechgroup.com','https://zion-support.github.io/zion-network/','https://network.ziontechgroup.com','https://github.com/Zion-support/zion-network/blob/main/APPS_NETWORK.md','https://github.com/Zion-support/zion-network/blob/main/network/procurement-vendor-it-reliability.md','https://ziontechgroup.com'];
+const spareLabels={"en":"Review what to verify before buying a spare","pt-BR":"Veja o que verificar antes de comprar uma peça de reposição","es":"Consulta qué verificar antes de comprar un repuesto","fr":"Voir les points à vérifier avant d’acheter une pièce de rechange","de":"Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist"};
+const spareURL=file=>'https://ziontechgroup.com/zion-ai-spare-parts-matcher/'+file+'#guide';
+function checkSpareGuide(){
+ for(const [lang,dir,file] of langs){
+  const html=fs.readFileSync(file||'index.html','utf8');
+  const section=html.split('<section aria-labelledby="scope-example">')[1].split('</section>')[0];
+  const links=[...section.matchAll(/<a id="spare-guide-link" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map(([,href,language,label])=>[href,language,label]),[[spareURL(file),lang,spareLabels[lang]]],lang);
+  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]),['directory-return','supplier-qualification','spare-guide-link','app-network-showcase'],lang);
+  assert.equal((html.match(/id="spare-guide-link"/g)||[]).length,1,lang);
+ }
+ console.log('Five native spare guide static contracts passed');
+}
 function checkShowcase() {
  for(const [lang,dir,file] of langs){
   const html=fs.readFileSync(file||'index.html','utf8');
@@ -64,6 +77,13 @@ async function main(){
     await page.keyboard.press('Tab');
     await page.locator('#supplier-qualification:focus').waitFor();
     await page.keyboard.press('Tab');
+    const spare=page.locator('#spare-guide-link:focus');
+    await spare.waitFor();
+    assert.equal(await spare.getAttribute('href'),spareURL(file));
+    assert.equal(await spare.getAttribute('hreflang'),lang);
+    assert.equal(await spare.innerText(),spareLabels[lang]);
+    assert.equal(await spare.evaluate(e=>!!e.closest('#original-overview, [lang="en"]:not(html)')),false);
+    await page.keyboard.press('Tab');
     const showcase=page.locator('#app-network-showcase:focus');
     await showcase.waitFor();
     assert.equal(await showcase.getAttribute('href'),showcaseURL(lang,dir));
@@ -89,6 +109,23 @@ async function main(){
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
     assert.deepEqual(traffic,[site+file,url]);
+    const spareTarget=spareURL(file);
+    await page.route(spareTarget.split('#')[0],route=>{
+      if(route.request().method()!=='GET')return route.abort();
+      return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+spareTarget.split('#')[0]+'"></head><main id="guide" tabindex="-1"><h1>Spare Parts Matcher fixture</h1></main></html>'});
+    });
+    await page.goto(site+file+'#scope-example');
+    await page.locator('#scope-example:focus').waitFor();
+    for(const id of ['directory-return','supplier-qualification','spare-guide-link']){
+      await page.keyboard.press('Tab');
+      await page.locator('#'+id+':focus').waitFor();
+    }
+    await Promise.all([page.waitForURL(spareTarget),page.keyboard.press('Enter')]);
+    await page.locator('#guide:focus').waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),spareTarget.split('#')[0]);
+    assert.deepEqual(traffic,[site+file,url,site+file,spareTarget.split('#')[0]]);
+    console.log(lang+' '+width+'px: native spare guide keyboard and section focus passed');
     await page.close();
     console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale, directory and supplier qualification paths, 8 unchanged legacy hrefs, native showcase keyboard navigation');
    }
@@ -96,4 +133,5 @@ async function main(){
  }finally{await browser.close();server.close();}
 }
 checkShowcase();
+checkSpareGuide();
 if(!process.argv.includes('--static-only'))main().catch(e=>{console.error(e);process.exitCode=1;});
