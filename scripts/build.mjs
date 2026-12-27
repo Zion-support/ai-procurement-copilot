@@ -11,7 +11,8 @@ const lang=k=>k==='pt-br'?'pt-BR':k;
 const filename=k=>k==='en'?'index.html':`index-${k}.html`;
 const route=k=>k==='en'?'':filename(k);
 for(const [k,arr] of Object.entries(text)){
- const [title,intro,need,quotes,status,back,overview,picker,qualify,related]=arr;
+ const [title,intro,need,quotes,status,back,overview,picker,qualify,related,showcase]=arr;
+ const showcaseURL='https://ziontechgroup.com'+(k==='en'?'':'/'+(k==='pt-br'?'pt':k))+'/apps-network/';
  const html=`<!doctype html>
 <html lang="${lang(k)}">
 <head>
@@ -35,6 +36,7 @@ ${Object.keys(names).map(l=>`<link rel="alternate" hreflang="${lang(l)}" href="$
 <ol><li>${need}</li><li>${quotes}</li><li>${status}</li></ol>
 <p><a id="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-${k==='pt-br'?'pt':k}.html" hreflang="${lang(k)}">${back}</a></p>
 <p>${qualify} <a id="supplier-qualification" href="${onboardingBase+route(k)}#onboarding-example" hreflang="${lang(k)}">${related}</a>.</p>
+<p><a id="app-network-showcase" href="${showcaseURL}" hreflang="${lang(k)}">${showcase}</a></p>
 </section>
 <details id="original-overview"${k==='en'?' open':''}><summary>${overview}</summary>
 <div lang="en">${legacy}</div>
