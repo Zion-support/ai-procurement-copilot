@@ -1,11 +1,28 @@
 const http=require('node:http');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const showcaseLabels={en:'Explore the app network showcase','pt-BR':'Explorar a vitrine da rede de apps',es:'Explorar el catálogo de la red de aplicaciones',fr:'Explorer le catalogue du réseau d’applications',de:'Den Katalog des App-Netzwerks erkunden'};
+const showcaseURL=(lang,dir)=>'https://ziontechgroup.com'+(lang==='en'?'':'/'+dir)+'/apps-network/';
 const langs=[['en','en',''],['pt-BR','pt','index-pt-br.html'],['es','es','index-es.html'],['fr','fr','index-fr.html'],['de','de','index-de.html']];
 const publicBase='https://ziontechgroup.com/ai-procurement-copilot/';
-const legacyLinks=['https://ziontechgroup.com/ai-procurement-copilot/','https://github.com/Zion-support/ai-procurement-copilot','https://ziontechgroup.com','https://zion-support.github.io/zion-network/','https://network.ziontechgroup.com','https://github.com/Zion-support/zion-network/blob/main/APPS_NETWORK.md','https://github.com/Zion-support/zion-network/blob/main/network/procurement-vendor-it-reliability.md','https://ziontechgroup.com/app-network/','https://ziontechgroup.com'];
+const legacyLinks=['https://ziontechgroup.com/ai-procurement-copilot/','https://github.com/Zion-support/ai-procurement-copilot','https://ziontechgroup.com','https://zion-support.github.io/zion-network/','https://network.ziontechgroup.com','https://github.com/Zion-support/zion-network/blob/main/APPS_NETWORK.md','https://github.com/Zion-support/zion-network/blob/main/network/procurement-vendor-it-reliability.md','https://ziontechgroup.com'];
+function checkShowcase() {
+ for(const [lang,dir,file] of langs){
+  const html=fs.readFileSync(file||'index.html','utf8');
+  assert.ok(!html.includes('https://ziontechgroup.com/app-network/'),lang);
+  const section=html.split('<section aria-labelledby="scope-example">')[1].split('</section>')[0];
+  const links=[...section.matchAll(/<a id="app-network-showcase" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map(([,href,language,label])=>[href,language,label]),[[showcaseURL(lang,dir),lang,showcaseLabels[lang]]],lang);
+  assert.ok(section.indexOf('id="supplier-qualification"')<section.indexOf('id="app-network-showcase"'),lang);
+  const legacy=html.split('<details id="original-overview"')[1].split('</details>')[0];
+  assert.deepEqual([...legacy.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),legacyLinks,lang);
+  assert.equal((html.match(/id="app-network-showcase"/g)||[]).length,1,lang);
+  assert.ok(legacy.includes('<div lang="en">'),lang);
+ }
+ console.log('Five native showcase contracts, original eight English links preserved');
+}
 async function main(){
+ const {chromium}=require('playwright');
  const server=http.createServer((req,res)=>{
   const path=req.url.slice(1);
   if(!langs.some(x=>x[2]===path)){res.writeHead(404).end();return;}
@@ -47,6 +64,13 @@ async function main(){
     await page.keyboard.press('Tab');
     await page.locator('#supplier-qualification:focus').waitFor();
     await page.keyboard.press('Tab');
+    const showcase=page.locator('#app-network-showcase:focus');
+    await showcase.waitFor();
+    assert.equal(await showcase.getAttribute('href'),showcaseURL(lang,dir));
+    assert.equal(await showcase.getAttribute('hreflang'),lang);
+    assert.equal(await showcase.innerText(),showcaseLabels[lang]);
+    assert.equal(await showcase.evaluate(e=>!!e.closest('#original-overview, [lang="en"]:not(html)')),false);
+    await page.keyboard.press('Tab');
     await page.locator('#original-overview summary:focus').waitFor();
     await page.keyboard.press('Space');
     assert.equal(await page.locator('#original-overview').evaluate(e=>e.open),lang!=='en');
@@ -54,10 +78,22 @@ async function main(){
     assert.equal(await page.locator('#original-overview').evaluate(e=>e.open),lang==='en');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth),true);
     assert.deepEqual(traffic,[site+file]);
+    const url=showcaseURL(lang,dir);
+    await page.route(url,route=>{
+      if(route.request().method()!=='GET')return route.abort();
+      return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><head><link rel="canonical" href="'+url+'"></head><main><h1>Zion Apps Network fixture</h1></main></html>'});
+    });
+    await page.keyboard.press('Shift+Tab');
+    await page.locator('#app-network-showcase:focus').waitFor();
+    await Promise.all([page.waitForURL(url),page.keyboard.press('Enter')]);
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),url);
+    assert.deepEqual(traffic,[site+file,url]);
     await page.close();
-    console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale, directory and supplier qualification paths, 9 legacy hrefs, no interaction requests');
+    console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale, directory and supplier qualification paths, 8 unchanged legacy hrefs, native showcase keyboard navigation');
    }
   }
  }finally{await browser.close();server.close();}
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+checkShowcase();
+if(!process.argv.includes('--static-only'))main().catch(e=>{console.error(e);process.exitCode=1;});
