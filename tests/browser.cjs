@@ -8,13 +8,25 @@ const publicBase='https://ziontechgroup.com/ai-procurement-copilot/';
 const legacyLinks=['https://ziontechgroup.com/ai-procurement-copilot/','https://github.com/Zion-support/ai-procurement-copilot','https://ziontechgroup.com','https://zion-support.github.io/zion-network/','https://network.ziontechgroup.com','https://github.com/Zion-support/zion-network/blob/main/APPS_NETWORK.md','https://github.com/Zion-support/zion-network/blob/main/network/procurement-vendor-it-reliability.md','https://ziontechgroup.com'];
 const spareLabels={"en":"Review what to verify before buying a spare","pt-BR":"Veja o que verificar antes de comprar uma peça de reposição","es":"Consulta qué verificar antes de comprar un repuesto","fr":"Voir les points à vérifier avant d’acheter une pièce de rechange","de":"Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist"};
 const spareURL=file=>'https://ziontechgroup.com/zion-ai-spare-parts-matcher/'+file+'#guide';
+const costLabels={"en":"See why an unknown cost is not zero","pt-BR":"Veja por que um custo desconhecido não é zero","es":"Consulta por qué un costo desconocido no es cero","fr":"Voyez pourquoi un coût inconnu n’est pas nul","de":"Lesen Sie, warum unbekannte Kosten nicht null sind"};
+const costURL=lang=>'https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026'+(lang==='en'?'':'-'+lang.toLowerCase())+'.html#quote-cost-evidence-example';
+function checkCost(){
+ for(const [lang,dir,file] of langs){
+  const html=fs.readFileSync(file||'index.html','utf8');
+  const section=html.split('<section aria-labelledby="scope-example">')[1].split('</section>')[0];
+  const links=[...section.matchAll(/<a id="quote-cost-link" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
+  assert.deepEqual(links.map(([,href,language,label])=>[href,language,label]),[[costURL(lang),lang,costLabels[lang]]],lang);
+  assert.equal((html.match(/id="quote-cost-link"/g)||[]).length,1,lang);
+ }
+ console.log('Five native quote cost static contracts passed');
+}
 function checkSpareGuide(){
  for(const [lang,dir,file] of langs){
   const html=fs.readFileSync(file||'index.html','utf8');
   const section=html.split('<section aria-labelledby="scope-example">')[1].split('</section>')[0];
   const links=[...section.matchAll(/<a id="spare-guide-link" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
   assert.deepEqual(links.map(([,href,language,label])=>[href,language,label]),[[spareURL(file),lang,spareLabels[lang]]],lang);
-  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]),['directory-return','supplier-qualification','spare-guide-link','app-network-showcase'],lang);
+  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]),['directory-return','supplier-qualification','spare-guide-link','quote-cost-link','app-network-showcase'],lang);
   assert.equal((html.match(/id="spare-guide-link"/g)||[]).length,1,lang);
  }
  console.log('Five native spare guide static contracts passed');
@@ -84,6 +96,13 @@ async function main(){
     assert.equal(await spare.innerText(),spareLabels[lang]);
     assert.equal(await spare.evaluate(e=>!!e.closest('#original-overview, [lang="en"]:not(html)')),false);
     await page.keyboard.press('Tab');
+    const cost=page.locator('#quote-cost-link:focus');
+    await cost.waitFor();
+    assert.equal(await cost.getAttribute('href'),costURL(lang));
+    assert.equal(await cost.getAttribute('hreflang'),lang);
+    assert.equal(await cost.innerText(),costLabels[lang]);
+    assert.equal(await cost.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
+    await page.keyboard.press('Tab');
     const showcase=page.locator('#app-network-showcase:focus');
     await showcase.waitFor();
     assert.equal(await showcase.getAttribute('href'),showcaseURL(lang,dir));
@@ -126,6 +145,27 @@ async function main(){
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),spareTarget.split('#')[0]);
     assert.deepEqual(traffic,[site+file,url,site+file,spareTarget.split('#')[0]]);
     console.log(lang+' '+width+'px: native spare guide keyboard and section focus passed');
+    const costTarget=costURL(lang);
+    await page.route(costTarget.split('#')[0],route=>{
+      if(route.request().method()!=='GET')return route.abort();
+      return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><section id="quote-cost-evidence-example" tabindex="-1"><h2>Quote cost evidence fixture</h2></section></main></html>'});
+    });
+    await page.goto(site+file+'#scope-example');
+    await page.locator('#scope-example:focus').waitFor();
+    for(const id of ['directory-return','supplier-qualification','spare-guide-link','quote-cost-link']){
+      await page.keyboard.press('Tab');
+      await page.locator('#'+id+':focus').waitFor();
+    }
+    await Promise.all([page.waitForURL(costTarget),page.keyboard.press('Enter')]);
+    await page.locator('#quote-cost-evidence-example:focus').waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.deepEqual(traffic,[site+file,url,site+file,spareTarget.split('#')[0],site+file,costTarget.split('#')[0]]);
+    await page.goBack();
+    assert.equal(page.url(),site+file+'#scope-example');
+    assert.equal(await page.locator('ol>li').count(),3);
+    assert.equal(await page.locator('input,form,select,button,iframe,script').count(),0);
+    assert.equal(await page.locator('#quote-cost-link').count(),1);
+    console.log(lang+' '+width+'px: native quote cost keyboard and Back passed');
     await page.close();
     console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale, directory and supplier qualification paths, 8 unchanged legacy hrefs, native showcase keyboard navigation');
    }
@@ -134,4 +174,5 @@ async function main(){
 }
 checkShowcase();
 checkSpareGuide();
+checkCost();
 if(!process.argv.includes('--static-only'))main().catch(e=>{console.error(e);process.exitCode=1;});

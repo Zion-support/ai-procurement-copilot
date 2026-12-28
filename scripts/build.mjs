@@ -11,7 +11,7 @@ const lang=k=>k==='pt-br'?'pt-BR':k;
 const filename=k=>k==='en'?'index.html':`index-${k}.html`;
 const route=k=>k==='en'?'':filename(k);
 for(const [k,arr] of Object.entries(text)){
- const [title,intro,need,quotes,status,back,overview,picker,qualify,related,showcase,spareGuide]=arr;
+ const [title,intro,need,quotes,status,back,overview,picker,qualify,related,showcase,spareGuide,costNote,costLink]=arr;
  const showcaseURL='https://ziontechgroup.com'+(k==='en'?'':'/'+(k==='pt-br'?'pt':k))+'/apps-network/';
  const html=`<!doctype html>
 <html lang="${lang(k)}">
@@ -37,6 +37,7 @@ ${Object.keys(names).map(l=>`<link rel="alternate" hreflang="${lang(l)}" href="$
 <p><a id="directory-return" href="https://ziontechgroup.com/zion-app-network/directory-${k==='pt-br'?'pt':k}.html" hreflang="${lang(k)}">${back}</a></p>
 <p>${qualify} <a id="supplier-qualification" href="${onboardingBase+route(k)}#onboarding-example" hreflang="${lang(k)}">${related}</a>.</p>
 <p><a id="spare-guide-link" href="https://ziontechgroup.com/zion-ai-spare-parts-matcher/${route(k)}#guide" hreflang="${lang(k)}">${spareGuide}</a>.</p>
+<p>${costNote} <a id="quote-cost-link" href="https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026${k==='en'?'':'-'+k}.html#quote-cost-evidence-example" hreflang="${lang(k)}">${costLink}</a>.</p>
 <p><a id="app-network-showcase" href="${showcaseURL}" hreflang="${lang(k)}">${showcase}</a></p>
 </section>
 <details id="original-overview"${k==='en'?' open':''}><summary>${overview}</summary>
