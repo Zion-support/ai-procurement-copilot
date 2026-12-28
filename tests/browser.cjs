@@ -46,6 +46,24 @@ function checkShowcase() {
  }
  console.log('Five native showcase contracts, original eight English links preserved');
 }
+const overviewContracts={"en":["Scope and limits (English references)","This public page is a fictional read-only scope comparison. It does not find suppliers, draft or send RFx, analyze spend, extract contract terms, send renewal alerts, verify compliance or score supplier risk. It does not approve purchases or place orders. Confirm documented scope, written costs and separate human approval in the authorized procurement process."],"pt-BR":["Escopo e limites (referências em inglês)","Esta página pública é um exemplo fictício de comparação de escopo, apenas para consulta. Não busca fornecedores, gera ou envia RFx, analisa gastos, extrai cláusulas contratuais, envia alertas de renovação, verifica conformidade nem pontua risco de fornecedores. Não aprova compras nem emite pedidos. Confirme o escopo documentado, os custos por escrito e a aprovação humana separada no processo de compras autorizado."],"es":["Alcance y límites (referencias en inglés)","Esta página pública es una comparación ficticia de alcance, solo de consulta. No busca proveedores, redacta ni envía RFx, analiza gastos, extrae cláusulas contractuales, envía alertas de renovación, verifica el cumplimiento ni puntúa el riesgo de proveedores. No aprueba compras ni emite pedidos. Confirma el alcance documentado, los costos por escrito y la aprobación humana por separado en el proceso de compras autorizado."],"fr":["Périmètre et limites (références en anglais)","Cette page publique est une comparaison fictive de périmètres, en consultation seule. Elle ne recherche pas de fournisseurs, ne rédige ni n’envoie de RFx, n’analyse pas les dépenses, n’extrait pas les clauses contractuelles, n’envoie aucune alerte de renouvellement, ne vérifie pas la conformité et ne note pas le risque fournisseur. Elle n’approuve aucun achat ni ne passe de commande. Confirmez le périmètre documenté, les coûts par écrit et l’approbation humaine distincte dans le processus d’achat autorisé."],"de":["Leistungsumfang und Grenzen (englische Verweise)","Diese öffentliche Seite ist ein fiktiver Vergleich von Leistungsumfängen zur Ansicht. Sie sucht keine Lieferanten, erstellt oder versendet keine RFx, analysiert keine Ausgaben, extrahiert keine Vertragsklauseln, sendet keine Verlängerungshinweise, prüft keine Compliance und bewertet kein Lieferantenrisiko. Sie genehmigt keine Einkäufe und löst keine Bestellungen aus. Bestätigen Sie den dokumentierten Umfang, die schriftlichen Kosten und die gesonderte menschliche Freigabe im autorisierten Einkaufsprozess."]};
+function checkOverview(pages){
+ const readme=fs.readFileSync('README.md','utf8');
+ assert.ok(readme.includes('fictional, read-only procurement scope comparison'));
+ assert.ok(readme.includes('does not locate suppliers'));
+ assert.ok(!readme.includes('intelligent sourcing')&&!readme.includes('automated RFx drafting')&&!readme.includes('never miss a renewal'));
+ assert.ok(readme.includes('https://ziontechgroup.com/apps-network/'));
+ for(const [lang,dir,file] of langs){
+  const html=pages[file||'index.html'];
+  const overview=html.split('<details id="original-overview"')[1].split('</details>')[0];
+  const [summary,boundary]=overviewContracts[lang];
+  assert.ok(overview.includes('<summary>'+summary+'</summary>'),lang);
+  assert.deepEqual([...overview.matchAll(/<p id="overview-boundary">([^<]+)<\/p>/g)].map(m=>m[1]),[boundary],lang);
+  assert.ok(overview.indexOf('id="overview-boundary"')<overview.indexOf('<div lang="en">'),lang);
+  assert.ok(!/Intelligent sourcing|530\+ interlinked apps|automated RFx drafting|purchase optimization/.test(overview),lang);
+  assert.deepEqual([...overview.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),legacyLinks,lang);
+ }
+}
 async function main(){
  const {chromium}=require('playwright');
  const server=http.createServer((req,res)=>{
@@ -111,10 +129,20 @@ async function main(){
     assert.equal(await showcase.evaluate(e=>!!e.closest('#original-overview, [lang="en"]:not(html)')),false);
     await page.keyboard.press('Tab');
     await page.locator('#original-overview summary:focus').waitFor();
+    assert.equal(await page.locator('#original-overview summary').innerText(),overviewContracts[lang][0]);
     await page.keyboard.press('Space');
     assert.equal(await page.locator('#original-overview').evaluate(e=>e.open),lang!=='en');
+    if(lang!=='en'){
+      assert.equal(await page.locator('#overview-boundary').innerText(),overviewContracts[lang][1]);
+      assert.equal(await page.locator('#overview-boundary').isVisible(),true);
+    }
     await page.keyboard.press('Space');
     assert.equal(await page.locator('#original-overview').evaluate(e=>e.open),lang==='en');
+    if(lang==='en'){
+      assert.equal(await page.locator('#overview-boundary').innerText(),overviewContracts[lang][1]);
+      assert.equal(await page.locator('#overview-boundary').isVisible(),true);
+    }
+    assert.deepEqual(await page.locator('#original-overview a').evaluateAll(els=>els.map(e=>e.getAttribute('href'))),legacyLinks);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth),true);
     assert.deepEqual(traffic,[site+file]);
     const url=showcaseURL(lang,dir);
@@ -175,4 +203,10 @@ async function main(){
 checkShowcase();
 checkSpareGuide();
 checkCost();
+const overviewPages=Object.fromEntries(langs.map(([, ,file])=>[file||'index.html',fs.readFileSync(file||'index.html','utf8')]));
+checkOverview(overviewPages);
+assert.throws(()=>checkOverview({...overviewPages,'index.html':overviewPages['index.html'].replace('<p id="overview-boundary">','<p>Intelligent sourcing</p><p id="overview-boundary">')}));
+assert.throws(()=>checkOverview({...overviewPages,'index-pt-br.html':overviewPages['index-pt-br.html'].replace(/<p id="overview-boundary">[^<]+<\/p>/,'')}));
+assert.throws(()=>checkOverview({...overviewPages,'index-fr.html':overviewPages['index-fr.html'].replace('https://network.ziontechgroup.com','https://ziontechgroup.com/other/')}));
+console.log('Five localized factual overview contracts and three mutants (old claim, missing paragraph, changed reference) passed');
 if(!process.argv.includes('--static-only'))main().catch(e=>{console.error(e);process.exitCode=1;});
