@@ -14,7 +14,9 @@
     "Review what to verify before buying a spare",
     "Even when scope is comparable, freight, taxes and other costs require written confirmation.",
     "See why an unknown cost is not zero",
-    "This public page is a fictional read-only scope comparison. It does not find suppliers, draft or send RFx, analyze spend, extract contract terms, send renewal alerts, verify compliance or score supplier risk. It does not approve purchases or place orders. Confirm documented scope, written costs and separate human approval in the authorized procurement process."
+    "This public page is a fictional read-only scope comparison. It does not find suppliers, draft or send RFx, analyze spend, extract contract terms, send renewal alerts, verify compliance or score supplier risk. It does not approve purchases or place orders. Confirm documented scope, written costs and separate human approval in the authorized procurement process.",
+    "Separate fictional comparison: after both offers document the same part, both state a 12-month warranty. Offer A starts coverage at invoicing on 1 January; offer B starts at delivery on 1 February. The same stated duration does not establish the same coverage period. Confirm the exact start and end dates, applicable part, exclusions, return procedure and freight/labor responsibilities in writing before comparing. A documented warranty is not purchasing approval or proof of coverage for a later incident.",
+    "Review the separate warranty evidence checklist for a later return"
   ],
   "pt-br": [
     "Compare propostas com o mesmo escopo",
@@ -31,7 +33,9 @@
     "Veja o que verificar antes de comprar uma peça de reposição",
     "Mesmo com escopos comparáveis, frete, tributos e outros custos exigem confirmação por escrito.",
     "Veja por que um custo desconhecido não é zero",
-    "Esta página pública é um exemplo fictício de comparação de escopo, apenas para consulta. Não busca fornecedores, gera ou envia RFx, analisa gastos, extrai cláusulas contratuais, envia alertas de renovação, verifica conformidade nem pontua risco de fornecedores. Não aprova compras nem emite pedidos. Confirme o escopo documentado, os custos por escrito e a aprovação humana separada no processo de compras autorizado."
+    "Esta página pública é um exemplo fictício de comparação de escopo, apenas para consulta. Não busca fornecedores, gera ou envia RFx, analisa gastos, extrai cláusulas contratuais, envia alertas de renovação, verifica conformidade nem pontua risco de fornecedores. Não aprova compras nem emite pedidos. Confirme o escopo documentado, os custos por escrito e a aprovação humana separada no processo de compras autorizado.",
+    "Comparação fictícia separada: depois que as duas propostas documentam a mesma peça, ambas indicam garantia de 12 meses. A proposta A inicia a cobertura no faturamento em 1º de janeiro; a proposta B, na entrega em 1º de fevereiro. O mesmo prazo declarado não comprova o mesmo período de cobertura. Confirme por escrito as datas exatas de início e fim, a peça aplicável, as exclusões, o procedimento de devolução e quem paga frete e mão de obra antes de comparar. Garantia documentada não significa aprovação de compra nem comprova cobertura de um incidente futuro.",
+    "Veja a lista separada de evidências de garantia para uma devolução futura"
   ],
   "es": [
     "Compara ofertas con el mismo alcance",
@@ -48,7 +52,9 @@
     "Consulta qué verificar antes de comprar un repuesto",
     "Incluso con alcances comparables, el transporte, los impuestos y otros costos requieren confirmación por escrito.",
     "Consulta por qué un costo desconocido no es cero",
-    "Esta página pública es una comparación ficticia de alcance, solo de consulta. No busca proveedores, redacta ni envía RFx, analiza gastos, extrae cláusulas contractuales, envía alertas de renovación, verifica el cumplimiento ni puntúa el riesgo de proveedores. No aprueba compras ni emite pedidos. Confirma el alcance documentado, los costos por escrito y la aprobación humana por separado en el proceso de compras autorizado."
+    "Esta página pública es una comparación ficticia de alcance, solo de consulta. No busca proveedores, redacta ni envía RFx, analiza gastos, extrae cláusulas contractuales, envía alertas de renovación, verifica el cumplimiento ni puntúa el riesgo de proveedores. No aprueba compras ni emite pedidos. Confirma el alcance documentado, los costos por escrito y la aprobación humana por separado en el proceso de compras autorizado.",
+    "Comparación ficticia independiente: una vez que ambas ofertas documentan la misma pieza, ambas indican una garantía de 12 meses. La oferta A inicia la cobertura al facturar el 1 de enero; la oferta B, al entregar el 1 de febrero. La misma duración declarada no acredita el mismo periodo de cobertura. Confirma por escrito las fechas exactas de inicio y fin, la pieza aplicable, las exclusiones, el procedimiento de devolución y quién asume el transporte y la mano de obra antes de comparar. Una garantía documentada no supone aprobación de compra ni acredita la cobertura de una incidencia futura.",
+    "Consulta la lista independiente de evidencias de garantía para una devolución posterior"
   ],
   "fr": [
     "Comparez des offres à périmètre identique",
@@ -65,7 +71,9 @@
     "Voir les points à vérifier avant d’acheter une pièce de rechange",
     "Même à périmètre comparable, le transport, les taxes et les autres coûts nécessitent une confirmation écrite.",
     "Voyez pourquoi un coût inconnu n’est pas nul",
-    "Cette page publique est une comparaison fictive de périmètres, en consultation seule. Elle ne recherche pas de fournisseurs, ne rédige ni n’envoie de RFx, n’analyse pas les dépenses, n’extrait pas les clauses contractuelles, n’envoie aucune alerte de renouvellement, ne vérifie pas la conformité et ne note pas le risque fournisseur. Elle n’approuve aucun achat ni ne passe de commande. Confirmez le périmètre documenté, les coûts par écrit et l’approbation humaine distincte dans le processus d’achat autorisé."
+    "Cette page publique est une comparaison fictive de périmètres, en consultation seule. Elle ne recherche pas de fournisseurs, ne rédige ni n’envoie de RFx, n’analyse pas les dépenses, n’extrait pas les clauses contractuelles, n’envoie aucune alerte de renouvellement, ne vérifie pas la conformité et ne note pas le risque fournisseur. Elle n’approuve aucun achat ni ne passe de commande. Confirmez le périmètre documenté, les coûts par écrit et l’approbation humaine distincte dans le processus d’achat autorisé.",
+    "Comparaison fictive distincte : après avoir documenté la même pièce, les deux offres annoncent une garantie de 12 mois. L’offre A fait débuter la couverture à la facturation le 1er janvier ; l’offre B, à la livraison le 1er février. Une durée annoncée identique ne prouve pas une période de couverture identique. Avant de comparer, confirmez par écrit les dates exactes de début et de fin, la pièce concernée, les exclusions, la procédure de retour et la prise en charge du transport et de la main-d’œuvre. Une garantie documentée ne vaut ni approbation d’achat ni preuve de couverture d’un incident ultérieur.",
+    "Consulter la liste distincte des justificatifs de garantie pour un retour ultérieur"
   ],
   "de": [
     "Angebote mit demselben Leistungsumfang vergleichen",
@@ -82,6 +90,8 @@
     "Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist",
     "Auch bei vergleichbarem Leistungsumfang müssen Fracht, Steuern und weitere Kosten schriftlich bestätigt werden.",
     "Lesen Sie, warum unbekannte Kosten nicht null sind",
-    "Diese öffentliche Seite ist ein fiktiver Vergleich von Leistungsumfängen zur Ansicht. Sie sucht keine Lieferanten, erstellt oder versendet keine RFx, analysiert keine Ausgaben, extrahiert keine Vertragsklauseln, sendet keine Verlängerungshinweise, prüft keine Compliance und bewertet kein Lieferantenrisiko. Sie genehmigt keine Einkäufe und löst keine Bestellungen aus. Bestätigen Sie den dokumentierten Umfang, die schriftlichen Kosten und die gesonderte menschliche Freigabe im autorisierten Einkaufsprozess."
+    "Diese öffentliche Seite ist ein fiktiver Vergleich von Leistungsumfängen zur Ansicht. Sie sucht keine Lieferanten, erstellt oder versendet keine RFx, analysiert keine Ausgaben, extrahiert keine Vertragsklauseln, sendet keine Verlängerungshinweise, prüft keine Compliance und bewertet kein Lieferantenrisiko. Sie genehmigt keine Einkäufe und löst keine Bestellungen aus. Bestätigen Sie den dokumentierten Umfang, die schriftlichen Kosten und die gesonderte menschliche Freigabe im autorisierten Einkaufsprozess.",
+    "Separater fiktiver Vergleich: Nachdem beide Angebote dasselbe Teil dokumentieren, nennen beide eine Garantie von 12 Monaten. Bei Angebot A beginnt die Deckung mit der Rechnungsstellung am 1. Januar, bei Angebot B mit der Lieferung am 1. Februar. Dieselbe angegebene Dauer belegt nicht denselben Deckungszeitraum. Bestätigen Sie vor dem Vergleich schriftlich die genauen Anfangs- und Enddaten, das betreffende Teil, Ausschlüsse, das Rücksendeverfahren und die Zuständigkeit für Fracht und Arbeitskosten. Eine dokumentierte Garantie ist weder eine Einkaufsfreigabe noch ein Deckungsnachweis für einen späteren Vorfall.",
+    "Die separate Checkliste der Garantienachweise für eine spätere Rücksendung ansehen"
   ]
 }
