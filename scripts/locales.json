@@ -11,7 +11,9 @@
     "A comparable scope does not establish supplier qualification.",
     "See why coverage confirmation does not qualify a supplier",
     "Explore the app network showcase",
-    "Review what to verify before buying a spare"
+    "Review what to verify before buying a spare",
+    "Even when scope is comparable, freight, taxes and other costs require written confirmation.",
+    "See why an unknown cost is not zero"
   ],
   "pt-br": [
     "Compare propostas com o mesmo escopo",
@@ -25,7 +27,9 @@
     "Um escopo comparável não comprova a qualificação do fornecedor.",
     "Veja por que confirmar a cobertura não qualifica o fornecedor",
     "Explorar a vitrine da rede de apps",
-    "Veja o que verificar antes de comprar uma peça de reposição"
+    "Veja o que verificar antes de comprar uma peça de reposição",
+    "Mesmo com escopos comparáveis, frete, tributos e outros custos exigem confirmação por escrito.",
+    "Veja por que um custo desconhecido não é zero"
   ],
   "es": [
     "Compara ofertas con el mismo alcance",
@@ -39,7 +43,9 @@
     "Un alcance comparable no demuestra la cualificación del proveedor.",
     "Consulta por qué confirmar la cobertura no cualifica al proveedor",
     "Explorar el catálogo de la red de aplicaciones",
-    "Consulta qué verificar antes de comprar un repuesto"
+    "Consulta qué verificar antes de comprar un repuesto",
+    "Incluso con alcances comparables, el transporte, los impuestos y otros costos requieren confirmación por escrito.",
+    "Consulta por qué un costo desconocido no es cero"
   ],
   "fr": [
     "Comparez des offres à périmètre identique",
@@ -53,7 +59,9 @@
     "Un périmètre comparable ne prouve pas la qualification du fournisseur.",
     "Voyez pourquoi confirmer la couverture ne qualifie pas le fournisseur",
     "Explorer le catalogue du réseau d’applications",
-    "Voir les points à vérifier avant d’acheter une pièce de rechange"
+    "Voir les points à vérifier avant d’acheter une pièce de rechange",
+    "Même à périmètre comparable, le transport, les taxes et les autres coûts nécessitent une confirmation écrite.",
+    "Voyez pourquoi un coût inconnu n’est pas nul"
   ],
   "de": [
     "Angebote mit demselben Leistungsumfang vergleichen",
@@ -67,6 +75,8 @@
     "Ein vergleichbarer Leistungsumfang belegt keine Lieferantenqualifikation.",
     "Lesen Sie, warum ein bestätigtes Einsatzgebiet den Lieferanten nicht qualifiziert",
     "Den Katalog des App-Netzwerks erkunden",
-    "Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist"
+    "Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist",
+    "Auch bei vergleichbarem Leistungsumfang müssen Fracht, Steuern und weitere Kosten schriftlich bestätigt werden.",
+    "Lesen Sie, warum unbekannte Kosten nicht null sind"
   ]
 }
