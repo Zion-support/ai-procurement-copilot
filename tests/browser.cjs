@@ -10,6 +10,40 @@ const spareLabels={"en":"Review what to verify before buying a spare","pt-BR":"V
 const spareURL=file=>'https://ziontechgroup.com/zion-ai-spare-parts-matcher/'+file+'#guide';
 const costLabels={"en":"See why an unknown cost is not zero","pt-BR":"Veja por que um custo desconhecido não é zero","es":"Consulta por qué un costo desconocido no es cero","fr":"Voyez pourquoi un coût inconnu n’est pas nul","de":"Lesen Sie, warum unbekannte Kosten nicht null sind"};
 const costURL=lang=>'https://ziontechgroup.com/zion-app-network/field-quote-readiness-2026'+(lang==='en'?'':'-'+lang.toLowerCase())+'.html#quote-cost-evidence-example';
+const warrantyContracts={
+  "en": [
+    "Separate fictional comparison: after both offers document the same part, both state a 12-month warranty. Offer A starts coverage at invoicing on 1 January; offer B starts at delivery on 1 February. The same stated duration does not establish the same coverage period. Confirm the exact start and end dates, applicable part, exclusions, return procedure and freight/labor responsibilities in writing before comparing. A documented warranty is not purchasing approval or proof of coverage for a later incident.",
+    "Review the separate warranty evidence checklist for a later return"
+  ],
+  "pt-BR": [
+    "Comparação fictícia separada: depois que as duas propostas documentam a mesma peça, ambas indicam garantia de 12 meses. A proposta A inicia a cobertura no faturamento em 1º de janeiro; a proposta B, na entrega em 1º de fevereiro. O mesmo prazo declarado não comprova o mesmo período de cobertura. Confirme por escrito as datas exatas de início e fim, a peça aplicável, as exclusões, o procedimento de devolução e quem paga frete e mão de obra antes de comparar. Garantia documentada não significa aprovação de compra nem comprova cobertura de um incidente futuro.",
+    "Veja a lista separada de evidências de garantia para uma devolução futura"
+  ],
+  "es": [
+    "Comparación ficticia independiente: una vez que ambas ofertas documentan la misma pieza, ambas indican una garantía de 12 meses. La oferta A inicia la cobertura al facturar el 1 de enero; la oferta B, al entregar el 1 de febrero. La misma duración declarada no acredita el mismo periodo de cobertura. Confirma por escrito las fechas exactas de inicio y fin, la pieza aplicable, las exclusiones, el procedimiento de devolución y quién asume el transporte y la mano de obra antes de comparar. Una garantía documentada no supone aprobación de compra ni acredita la cobertura de una incidencia futura.",
+    "Consulta la lista independiente de evidencias de garantía para una devolución posterior"
+  ],
+  "fr": [
+    "Comparaison fictive distincte : après avoir documenté la même pièce, les deux offres annoncent une garantie de 12 mois. L’offre A fait débuter la couverture à la facturation le 1er janvier ; l’offre B, à la livraison le 1er février. Une durée annoncée identique ne prouve pas une période de couverture identique. Avant de comparer, confirmez par écrit les dates exactes de début et de fin, la pièce concernée, les exclusions, la procédure de retour et la prise en charge du transport et de la main-d’œuvre. Une garantie documentée ne vaut ni approbation d’achat ni preuve de couverture d’un incident ultérieur.",
+    "Consulter la liste distincte des justificatifs de garantie pour un retour ultérieur"
+  ],
+  "de": [
+    "Separater fiktiver Vergleich: Nachdem beide Angebote dasselbe Teil dokumentieren, nennen beide eine Garantie von 12 Monaten. Bei Angebot A beginnt die Deckung mit der Rechnungsstellung am 1. Januar, bei Angebot B mit der Lieferung am 1. Februar. Dieselbe angegebene Dauer belegt nicht denselben Deckungszeitraum. Bestätigen Sie vor dem Vergleich schriftlich die genauen Anfangs- und Enddaten, das betreffende Teil, Ausschlüsse, das Rücksendeverfahren und die Zuständigkeit für Fracht und Arbeitskosten. Eine dokumentierte Garantie ist weder eine Einkaufsfreigabe noch ein Deckungsnachweis für einen späteren Vorfall.",
+    "Die separate Checkliste der Garantienachweise für eine spätere Rücksendung ansehen"
+  ]
+};
+const warrantyURL=file=>'https://ziontechgroup.com/warranty-lens/'+file+'#warranty-example';
+function checkWarranty(pages){
+ for(const [lang,,file] of langs){
+  const html=pages[file||'index.html'];
+  const section=html.split('<section aria-labelledby="scope-example">')[1].split('</section>')[0];
+  const [note,label]=warrantyContracts[lang];
+  assert.ok(section.includes('<p id="warranty-scope-note">'+note+'</p>'),lang);
+  assert.deepEqual([...section.matchAll(/<a id="warranty-scope-link" href="([^"]+)" lang="([^"]+)" hreflang="([^"]+)" aria-describedby="([^"]+)">([^<]+)<\/a>/g)].map(m=>m.slice(1)),[[warrantyURL(file),lang,lang,'warranty-scope-note',label]],lang);
+  assert.equal((html.match(/<a\b/g)||[]).length,19,lang);
+  assert.equal((section.match(/<ol><li>/g)||[]).length,1,lang);
+ }
+}
 function checkCost(){
  for(const [lang,dir,file] of langs){
   const html=fs.readFileSync(file||'index.html','utf8');
@@ -26,7 +60,7 @@ function checkSpareGuide(){
   const section=html.split('<section aria-labelledby="scope-example">')[1].split('</section>')[0];
   const links=[...section.matchAll(/<a id="spare-guide-link" href="([^"]+)" hreflang="([^"]+)">([^<]+)<\/a>/g)];
   assert.deepEqual(links.map(([,href,language,label])=>[href,language,label]),[[spareURL(file),lang,spareLabels[lang]]],lang);
-  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]),['directory-return','supplier-qualification','spare-guide-link','quote-cost-link','app-network-showcase'],lang);
+  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(m=>m[1]),['directory-return','supplier-qualification','spare-guide-link','quote-cost-link','warranty-scope-link','app-network-showcase'],lang);
   assert.equal((html.match(/id="spare-guide-link"/g)||[]).length,1,lang);
  }
  console.log('Five native spare guide static contracts passed');
@@ -121,6 +155,15 @@ async function main(){
     assert.equal(await cost.innerText(),costLabels[lang]);
     assert.equal(await cost.evaluate(e=>getComputedStyle(e).outlineStyle),'solid');
     await page.keyboard.press('Tab');
+    const warranty=page.locator('#warranty-scope-link:focus');
+    await warranty.waitFor();
+    assert.equal(await warranty.getAttribute('href'),warrantyURL(file));
+    assert.equal(await warranty.getAttribute('lang'),lang);
+    assert.equal(await warranty.getAttribute('hreflang'),lang);
+    assert.equal(await warranty.getAttribute('aria-describedby'),'warranty-scope-note');
+    assert.equal(await warranty.innerText(),warrantyContracts[lang][1]);
+    assert.equal(await page.locator('#warranty-scope-note').innerText(),warrantyContracts[lang][0]);
+    await page.keyboard.press('Tab');
     const showcase=page.locator('#app-network-showcase:focus');
     await showcase.waitFor();
     assert.equal(await showcase.getAttribute('href'),showcaseURL(lang,dir));
@@ -194,6 +237,29 @@ async function main(){
     assert.equal(await page.locator('input,form,select,button,iframe,script').count(),0);
     assert.equal(await page.locator('#quote-cost-link').count(),1);
     console.log(lang+' '+width+'px: native quote cost keyboard and Back passed');
+    const warrantyTarget=warrantyURL(file);
+    await page.route(warrantyTarget.split('#')[0],route=>{
+      if(route.request().method()!=='GET'||route.request().postData()!==null)return route.abort();
+      return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><main><h2 id="warranty-example" tabindex="-1">Warranty evidence fixture</h2></main></html>'});
+    });
+    await page.goto(site+file+'#scope-example');
+    await page.locator('#scope-example:focus').waitFor();
+    for(const id of ['directory-return','supplier-qualification','spare-guide-link','quote-cost-link','warranty-scope-link']){
+      await page.keyboard.press('Tab');
+      await page.locator('#'+id+':focus').waitFor();
+    }
+    await Promise.all([page.waitForURL(warrantyTarget),page.keyboard.press('Enter')]);
+    await page.locator('#warranty-example:focus').waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'),lang);
+    assert.equal(await page.locator('input,form,select,button,iframe,script').count(),0);
+    // Existing cost Back can be restored from browser history or reloaded; assert only the new outbound GET.
+    assert.equal(traffic.at(-1),warrantyTarget.split('#')[0]);
+    await page.goBack();
+    assert.equal(page.url(),site+file+'#scope-example');
+    assert.equal(await page.locator('ol>li').count(),3);
+    assert.equal(await page.locator('#warranty-scope-link').count(),1);
+    assert.equal(await page.locator('input,form,select,button,iframe,script').count(),0);
+    console.log(lang+' '+width+'px: native warranty evidence link keyboard and Back passed');
     await page.close();
     console.log(lang+' '+width+'px: scope fragment and Tab/Space, locale, directory and supplier qualification paths, 8 unchanged legacy hrefs, native showcase keyboard navigation');
    }
@@ -205,6 +271,11 @@ checkSpareGuide();
 checkCost();
 const overviewPages=Object.fromEntries(langs.map(([, ,file])=>[file||'index.html',fs.readFileSync(file||'index.html','utf8')]));
 checkOverview(overviewPages);
+checkWarranty(overviewPages);
+assert.throws(()=>checkWarranty({...overviewPages,'index.html':overviewPages['index.html'].replace('1 January','1 February')}));
+assert.throws(()=>checkWarranty({...overviewPages,'index-pt-br.html':overviewPages['index-pt-br.html'].replace('warranty-lens/index-pt-br.html','warranty-lens/')}));
+assert.throws(()=>checkWarranty({...overviewPages,'index-de.html':overviewPages['index-de.html'].replace('aria-describedby="warranty-scope-note"','aria-describedby="missing"')}));
+console.log('Five localized warranty comparison contracts and three mutants passed');
 assert.throws(()=>checkOverview({...overviewPages,'index.html':overviewPages['index.html'].replace('<p id="overview-boundary">','<p>Intelligent sourcing</p><p id="overview-boundary">')}));
 assert.throws(()=>checkOverview({...overviewPages,'index-pt-br.html':overviewPages['index-pt-br.html'].replace(/<p id="overview-boundary">[^<]+<\/p>/,'')}));
 assert.throws(()=>checkOverview({...overviewPages,'index-fr.html':overviewPages['index-fr.html'].replace('https://network.ziontechgroup.com','https://ziontechgroup.com/other/')}));
