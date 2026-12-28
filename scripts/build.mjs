@@ -11,7 +11,7 @@ const lang=k=>k==='pt-br'?'pt-BR':k;
 const filename=k=>k==='en'?'index.html':`index-${k}.html`;
 const route=k=>k==='en'?'':filename(k);
 for(const [k,arr] of Object.entries(text)){
- const [title,intro,need,quotes,status,back,overview,picker,qualify,related,showcase,spareGuide,costNote,costLink]=arr;
+ const [title,intro,need,quotes,status,back,overview,picker,qualify,related,showcase,spareGuide,costNote,costLink,overviewBoundary]=arr;
  const showcaseURL='https://ziontechgroup.com'+(k==='en'?'':'/'+(k==='pt-br'?'pt':k))+'/apps-network/';
  const html=`<!doctype html>
 <html lang="${lang(k)}">
@@ -41,6 +41,7 @@ ${Object.keys(names).map(l=>`<link rel="alternate" hreflang="${lang(l)}" href="$
 <p><a id="app-network-showcase" href="${showcaseURL}" hreflang="${lang(k)}">${showcase}</a></p>
 </section>
 <details id="original-overview"${k==='en'?' open':''}><summary>${overview}</summary>
+<p id="overview-boundary">${overviewBoundary}</p>
 <div lang="en">${legacy}</div>
 </details>
 </main>

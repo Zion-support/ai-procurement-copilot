@@ -1,26 +1,27 @@
 # 🤝 AI Procurement Copilot
 
-**AI Procurement Copilot** — intelligent sourcing, vendor evaluation, and purchase optimization. Part of the **Zion Tech Group App Network**.
+**AI Procurement Copilot** — a fictional, read-only procurement scope comparison. Part of the **Zion Tech Group App Network**.
 
 🌐 Live: [ziontechgroup.com/ai-procurement-copilot/](https://ziontechgroup.com/ai-procurement-copilot/)
 
 ## Public fictional walkthrough
 
-The [scope-comparison walkthrough](https://ziontechgroup.com/ai-procurement-copilot/#scope-example) is a static reference, not a sourcing, qualification, approval or ordering tool. Locale routes: `./`, `index-pt-br.html`, `index-es.html`, `index-fr.html`, `index-de.html`; all use `#scope-example`. The original English overview and links are preserved separately.
+The [scope-comparison walkthrough](https://ziontechgroup.com/ai-procurement-copilot/#scope-example) is a static reference, not a sourcing, qualification, approval or ordering tool. Locale routes: `./`, `index-pt-br.html`, `index-es.html`, `index-fr.html`, `index-de.html`; all use `#scope-example`. The English reference links are preserved separately, alongside localized limits. Previous marketing copy remains in Git history.
 
 Regenerate with `node scripts/build.mjs`; use `node scripts/build.mjs --check` to verify all generated output. CI checks keyboard behavior in Chromium.
 
-## Features described in the original overview
-- Vendor discovery & automated RFx drafting
-- Spend analysis and savings opportunity detection
-- Contract term extraction and renewal alerts
-- Supplier risk scoring with compliance checks
+## What the public guide does
+- Distinguishes undocumented component inclusion from exclusion.
+- Links to supplier qualification, spare-part evidence and written cost confirmation examples.
+- Leaves scope review and purchase approval to authorized people.
 
-## 🔗 Related apps in the network
-- [Vendor Risk Screener](https://github.com/Zion-support/vendor-risk-screener) — supplier risk screening
-- [Contract Renewal Radar](https://github.com/Zion-support/contract-renewal-radar) — never miss a renewal
-- [Contract Clause Extractor](https://github.com/Zion-support/contract-clause-extractor) — clause-level contract AI
-- [Incident Runbook AI](https://github.com/Zion-support/incident-runbook-ai) — ops reliability companion
+It does not locate suppliers, draft or send RFx, analyze spend, extract contract terms, send renewal alerts, screen compliance, score suppliers or place orders.
+
+## 🔗 Related repository references (verify actual capabilities before relying on them)
+- [Vendor Risk Screener](https://github.com/Zion-support/vendor-risk-screener)
+- [Contract Renewal Radar](https://github.com/Zion-support/contract-renewal-radar)
+- [Contract Clause Extractor](https://github.com/Zion-support/contract-clause-extractor)
+- [Incident Runbook AI](https://github.com/Zion-support/incident-runbook-ai)
 
 ---
 
@@ -30,6 +31,6 @@ Regenerate with `node scripts/build.mjs`; use `node scripts/build.mjs --check` t
 - 🗂️ Network hub: [zion-support.github.io/zion-network/](https://zion-support.github.io/zion-network/) · [network.ziontechgroup.com](https://network.ziontechgroup.com)
 - 📇 Master index: [APPS_NETWORK.md](https://github.com/Zion-support/zion-network/blob/main/APPS_NETWORK.md)
 - 🧭 Category: [Procurement, Vendor & IT Reliability AI](https://github.com/Zion-support/zion-network/blob/main/network/procurement-vendor-it-reliability.md)
-- 📣 Showcase: [ziontechgroup.com/app-network/](https://ziontechgroup.com/app-network/)
+- 📣 Showcase: [ziontechgroup.com/apps-network/](https://ziontechgroup.com/apps-network/)
 
-*All apps interlinked · CC commercial@ziontechgroup.com*
+*App Network · CC commercial@ziontechgroup.com*
